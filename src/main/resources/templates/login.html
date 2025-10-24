@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iniciar Sesión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed&display=swap');
+    </style>
+</head>
+<body
+    class="min-h-screen flex items-center justify-center bg-gray-100"
+    th:style="|background-image: url('@{/imagenes/background-futbol.jpg}'); background-repeat: no-repeat; background-size: cover; background-position: center;|"
+>
+<div class="w-full max-w-sm rounded-lg p-8 flex flex-col items-center"
+     style="background: linear-gradient(99deg, #000000 0%, #F16623 100%);">
+    <a href="/Inicio" class="rounded-full w-20 h-20 overflow-hidden bg-black flex items-center justify-center mb-6"
+       aria-label="Ir al inicio">
+        <img src="/imagenes/logo.jpg" alt="Logo 11 Sports" class="w-full h-full object-contain"/>
+    </a>
+    <h2 class="text-white font-semibold text-lg mb-8 font-['Roboto_Condensed']" style="letter-spacing: 0.02em;">
+        Iniciar Sesión
+    </h2>
+    <form th:action="@{/login}" method="post" class="w-full" novalidate>
+        <div class="relative mb-6">
+            <span class="absolute left-0 top-1/2 transform -translate-y-1/2 text-white text-sm pl-1.5">
+                <i class="fas fa-envelope"></i>
+            </span>
+            <input
+                type="email"
+                name="username"
+                placeholder="Correo"
+                class="w-full bg-transparent border-b border-white text-white placeholder-white pl-7 py-2 text-sm focus:outline-none focus:border-white"
+                required
+                autocomplete="username"
+            />
+        </div>
+        <div class="relative mb-6">
+            <span class="absolute left-0 top-1/2 transform -translate-y-1/2 text-white text-sm pl-1.5">
+                <i class="fas fa-lock"></i>
+            </span>
+            <input
+                type="password"
+                name="password"
+                placeholder="Contraseña"
+                id="loginPassword"
+                class="w-full bg-transparent border-b border-white text-white placeholder-white pl-7 py-2 text-sm focus:outline-none focus:border-white pr-10"
+                required
+                autocomplete="current-password"
+            />
+            <span class="absolute right-2 top-1/2 transform -translate-y-1/2 cursor-pointer text-white"
+                  onclick="togglePassword('loginPassword', this)">
+                <i class="fas fa-eye"></i>
+            </span>
+        </div>
+        <div th:if="${error}" class="mb-6 text-xs text-red-300 text-center font-semibold">
+            <span th:text="${error}">Credenciales inválidas. Por favor, inténtalo de nuevo.</span>
+        </div>
+        <div th:if="${logout}" class="text-green-300 text-xs mt-1 text-center">
+            Sesión cerrada correctamente
+        </div>
+        <div class="flex justify-center">
+            <button
+                type="submit"
+                class="bg-white text-gray-700 rounded-full px-8 py-2 text-sm font-normal hover:bg-gray-200 transition"
+            >
+                Ingresar
+            </button>
+        </div>
+        <div class="flex justify-center mt-4">
+            <a href="/registro"
+               class="text-white underline text-sm hover:text-orange-300 transition"
+               style="cursor:pointer;">
+                O Regístrate
+            </a>
+        </div>
+    </form>
+</div>
+<script>
+    function togglePassword(inputId, iconSpan) {
+        const input = document.getElementById(inputId);
+        const icon = iconSpan.querySelector('i');
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = "password";
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+</script>
+</body>
+</html>

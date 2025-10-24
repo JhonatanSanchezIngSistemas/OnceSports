@@ -1,0 +1,81 @@
+<!-- fragments/modals.html -->
+<div th:fragment="modales">
+
+  <!-- Modal Guía de Tallas -->
+  <div class="modal fade" id="modalTallas" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Guía de Tallas</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="/imagenes/guia_tallas.jpg" alt="Guía de Tallas" class="img-fluid" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Promociones -->
+  <div class="modal fade" id="modalPromociones" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Promociones</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img src="/imagenes/promo-polos.jpg" alt="Promociones" class="img-fluid" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Contacto -->
+  <div class="modal fade" id="modalContacto" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Contacto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>WhatsApp: <a href="https://wa.me/573016479031" target="_blank">+51 964894710</a></p>
+          <p>Email: u22232808@utp.edu.pe</p>
+          <p>WhatsApp: <a href="https://wa.me/573016479031" target="_blank">+51 901144178</a></p>
+          <p>Email: u24307024@utp.edu.pe</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Carrito -->
+  <div class="modal fade" id="modalCarrito" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Carrito de Compras</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p>Este modal está en desarrollo o se mostrará desde la página /carrito.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Compra -->
+  <div class="modal fade" id="modalCompra" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <h5>¡Producto agregado al carrito!</h5>
+          <p>Continúa navegando o finaliza tu compra.</p>
+          <button class="btn btn-secondary me-2" data-bs-dismiss="modal">Seguir comprando</button>
+          <a href="/carrito" class="btn btn-primary">Ir al carrito</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,21 @@
+<!-- fragments/cards.html -->
+<div th:fragment="productoCard(producto)">
+  <div class="card h-100 shadow-sm">
+    <img th:src="@{'/imagenes/' + ${producto.imagen}}" class="card-img-top" alt="Imagen del producto" />
+
+    <div class="card-body text-center">
+      <h5 class="card-title" th:text="${producto.nombre}">Nombre</h5>
+      <p class="card-text fw-bold text-success" th:text="'S/ ' + ${producto.precio}">Precio</p>
+    </div>
+
+    <div class="card-footer d-flex justify-content-center">
+      <!-- Si está logueado, muestra el formulario -->
+      <form th:if="${usuarioActual != null}" class="form-agregar-carrito" th:data-producto-id="${producto.id}">
+        <input type="number" name="cantidad" value="1" min="1" style="width:60px;" />
+        <button type="submit" class="btn btn-primary">Agregar al carrito</button>
+      </form>
+      <!-- Si NO está logueado, muestra un enlace a login -->
+      <a th:if="${usuarioActual == null}" th:href="@{/login}" class="btn btn-primary">Agregar al carrito</a>
+    </div>
+  </div>
+</div>

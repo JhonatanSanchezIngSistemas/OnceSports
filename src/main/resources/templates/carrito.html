@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito - ONCE Sports</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Navbar -->
+    <div th:replace="fragments/navbar :: navbar"></div>
+
+    <div class="container mt-5 pt-5 flex-grow-1">
+        <h2 class="mb-4">Mi Carrito</h2>
+        <div th:if="${items.isEmpty()}" class="alert alert-info">
+            Tu carrito está vacío. <a th:href="@{/Inicio}">¡Empieza a comprar!</a>
+        </div>
+        <div th:if="${!items.isEmpty()}">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Imagen</th>
+                            <th>Precio Unitario</th>
+                            <th>Cantidad</th>
+                            <th>Subtotal</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${items}">
+                            <td th:text="${item.producto.nombre}"></td>
+                            <td><img th:src="@{'/imagenes/' + ${item.producto.imagen}}" alt="Producto" width="50" height="50" class="img-fluid"></td>
+                            <td>S/ <span th:text="${item.producto.precio}"></span></td>
+                            <td>
+                                <form th:action="@{/carrito/actualizar}" method="post" class="d-inline">
+                                    <input type="hidden" name="itemId" th:value="${item.id}" />
+                                    <input type="number" name="cantidad" th:value="${item.cantidad}" min="1" class="form-control d-inline" style="width:80px;" />
+                                    <button type="submit" class="btn btn-sm btn-outline-primary ms-1">Actualizar</button>
+                                </form>
+                            </td>
+                            <td>S/ <span th:text="${item.producto.precio * item.cantidad}"></span></td>
+                            <td>
+                                <form th:action="@{/carrito/eliminar}" method="post" class="d-inline">
+                                    <input type="hidden" name="itemId" th:value="${item.id}" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i> Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <h4>Total: S/ <span th:text="${total}">0.00</span></h4>
+                <a href="#" class="btn btn-success btn-lg">Proceder al pago</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div th:replace="fragments/footer :: footer" class="mt-auto"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
