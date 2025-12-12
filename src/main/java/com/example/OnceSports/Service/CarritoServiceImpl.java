@@ -3,6 +3,7 @@ package com.example.OnceSports.Service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.lang.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -65,5 +66,51 @@ public class CarritoServiceImpl implements CarritoService {
     public void vaciarCarrito(Usuario usuario) {
         List<CarritoItem> items = obtenerCarrito(usuario);
         carritoItemRepository.deleteAll(items);
+    }
+
+    @Override
+    public CarritoItem obtenerItemPorId(@NonNull Long itemId, Usuario usuario) {
+        return carritoItemRepository.findById(itemId)
+                .filter(item -> item.getUsuario().getId().equals(usuario.getId()))
+                .orElse(null);
+    }
+
+    @Override
+    public void incrementarCantidad(Long itemId, Usuario usuario) {
+        CarritoItem item = obtenerItemPorId(itemId, usuario);
+        if (item != null) {
+            item.setCantidad(item.getCantidad() + 1);
+            carritoItemRepository.save(item);
+        }
+    }
+
+    @Override
+    public void decrementarCantidad(Long itemId, Usuario usuario) {
+        CarritoItem item = obtenerItemPorId(itemId, usuario);
+        if (item != null) {
+            if (item.getCantidad() > 1) {
+                item.setCantidad(item.getCantidad() - 1);
+                carritoItemRepository.save(item);
+            } else {
+                // Si la cantidad es 1 y se decrementa, eliminar el item
+                carritoItemRepository.delete(item);
+            }
+        }
+    }
+
+    @Override
+    public void eliminarItemPorId(Long itemId, Usuario usuario) {
+        CarritoItem item = obtenerItemPorId(itemId, usuario);
+        if (item != null) {
+            carritoItemRepository.delete(item);
+        }
+    }
+
+    @Override
+    public int contarItems(Usuario usuario) {
+        List<CarritoItem> items = obtenerCarrito(usuario);
+        return items.stream()
+                .mapToInt(CarritoItem::getCantidad)
+                .sum();
     }
 }

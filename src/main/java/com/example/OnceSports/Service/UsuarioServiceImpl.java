@@ -21,7 +21,12 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     public Usuario registrar(Usuario usuario) {
         usuario.setPassword(passwordEncoder.encode(usuario.getPassword()));
-        usuario.setRol("user");
+        // Only set role if not already set, and ensure uppercase
+        if (usuario.getRol() == null || usuario.getRol().isBlank()) {
+            usuario.setRol("USER");
+        } else {
+            usuario.setRol(usuario.getRol().toUpperCase());
+        }
         return usuarioRepository.save(usuario);
     }
 

@@ -12,34 +12,49 @@
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
+      <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
         <li class="nav-item"><a class="nav-link" href="#mas-vendidos">Más Vendidos</a></li>
         <li class="nav-item"><a class="nav-link" href="#contacto" data-bs-toggle="modal" data-bs-target="#modalContacto">Contacto</a></li>
 
+        <!-- Carrito -->
         <li class="nav-item" th:if="${#authorization.expression('isAuthenticated()')}">
           <a class="nav-link" th:href="@{/carrito}">
-            Carrito <i class="fas fa-shopping-cart"></i>
+            <i class="fas fa-shopping-cart"></i> Carrito
           </a>
         </li>
         <li class="nav-item" th:if="${#authorization.expression('!isAuthenticated()')}">
-          <a class="nav-link disabled" href="#">Carrito <i class="fas fa-shopping-cart"></i></a>
+          <a class="nav-link disabled" href="#">
+            <i class="fas fa-shopping-cart"></i> Carrito
+          </a>
         </li>
 
+        <!-- Usuario -->
         <li class="nav-item" th:if="${usuarioActual != null}">
-          <a class="nav-link" href="#">
-            <span th:text="${usuarioActual.nombre}">Usuario</span>
-            <span th:if="${#authorization.expression('hasRole(''ADMIN'')')}" class="badge bg-warning text-dark ms-2">ADMIN</span>
+          <span class="nav-link">
+            <i class="fas fa-user"></i> <span th:text="${usuarioActual.nombre}">Usuario</span>
+          </span>
+        </li>
+
+        <!-- Cerrar Sesión -->
+        <li class="nav-item" th:if="${#authorization.expression('isAuthenticated()')}">
+          <a class="nav-link" href="/logout">
+            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
           </a>
         </li>
-        <li class="nav-item" th:if="${#authorization.expression('isAuthenticated()')}">
-          <a class="nav-link" href="/logout">Cerrar sesión</a>
-        </li>
+
+        <!-- Iniciar Sesión -->
         <li class="nav-item" th:if="${#authorization.expression('!isAuthenticated()')}">
-          <a class="nav-link" href="/login">Iniciar sesión</a>
+          <a class="nav-link" href="/login">
+            <i class="fas fa-sign-in-alt"></i> Iniciar sesión
+          </a>
         </li>
-        <li class="nav-item" th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
-          <a class="nav-link" href="/admin">Panel Admin</a>
+
+        <!-- PANEL ADMIN - Destacado -->
+        <li class="nav-item ms-2" th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+          <a class="btn btn-warning text-dark fw-bold px-4" href="/admin">
+            <i class="fas fa-user-shield"></i> PANEL ADMIN
+          </a>
         </li>
       </ul>
     </div>

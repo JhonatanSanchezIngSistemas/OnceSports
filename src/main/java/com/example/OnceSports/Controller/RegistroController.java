@@ -1,6 +1,5 @@
 package com.example.OnceSports.Controller;
 
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,8 +28,8 @@ public class RegistroController {
 
     @PostMapping("/registro")
     public String procesarRegistro(@Valid @ModelAttribute("registerDTO") RegisterDTO registerDTO,
-                                   BindingResult result,
-                                   Model model) {
+            BindingResult result,
+            Model model) {
         if (result.hasErrors()) {
             return "register";
         }
@@ -53,11 +52,10 @@ public class RegistroController {
         usuario.setDni(registerDTO.getDni());
         String rol = registerDTO.getRol();
         if (rol == null || rol.isBlank()) {
-            rol = "user";
+            rol = "USER"; // Default role in uppercase
         }
-        usuario.setRol(rol.toLowerCase());
+        usuario.setRol(rol.toUpperCase()); // Store role in uppercase
         usuarioService.registrar(usuario);
         return "redirect:/login?exito";
     }
 }
-
