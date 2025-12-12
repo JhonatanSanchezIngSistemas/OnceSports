@@ -17,7 +17,7 @@ public class ProductoService {
         return productoRepository.findAll();
     }
 
-    public Producto obtenerProductoPorId(Long id) {
+    public Producto obtenerProductoPorId(@org.springframework.lang.NonNull Long id) {
         return productoRepository.findById(id).orElse(null);
     }
 

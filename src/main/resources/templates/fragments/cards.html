@@ -8,14 +8,19 @@
       <p class="card-text fw-bold text-success" th:text="'S/ ' + ${producto.precio}">Precio</p>
     </div>
 
-    <div class="card-footer d-flex justify-content-center">
-      <!-- Si está logueado, muestra el formulario -->
-      <form th:if="${usuarioActual != null}" class="form-agregar-carrito" th:data-producto-id="${producto.id}">
-        <input type="number" name="cantidad" value="1" min="1" style="width:60px;" />
-        <button type="submit" class="btn btn-primary">Agregar al carrito</button>
+    <div class="card-footer d-flex justify-content-center gap-2">
+      <!-- Si está logueado, muestra el formulario REAL -->
+      <form th:if="${usuarioActual != null}" th:action="@{/carrito/agregar}" method="post" class="d-flex gap-2">
+        <input type="hidden" name="productoId" th:value="${producto.id}" />
+        <input type="number" name="cantidad" value="1" min="1" max="99" class="form-control" style="width:70px;" />
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-cart-plus"></i> Agregar
+        </button>
       </form>
       <!-- Si NO está logueado, muestra un enlace a login -->
-      <a th:if="${usuarioActual == null}" th:href="@{/login}" class="btn btn-primary">Agregar al carrito</a>
+      <a th:if="${usuarioActual == null}" th:href="@{/login}" class="btn btn-primary">
+        <i class="fas fa-sign-in-alt"></i> Iniciar sesión para comprar
+      </a>
     </div>
   </div>
 </div>
